@@ -1,0 +1,31 @@
+<div>
+  <h3>To-Do List</h3>
+
+  <ul>
+    <div style="margin-bottom: 8px;">
+      <input type="text" [value]="title()" (input)="title.set($event.target.value)" placeholder="Enter New Task" />
+      <button 
+        style="background-color: rgb(50, 50, 234); border-radius: 4px; margin-left: 4px;" 
+        (click)="addTask()"
+      >
+        Add Task
+      </button>
+    </div>
+    @for (task of tasks(); track task.id) {
+      <li class="task-list">
+        <span>{{$index + 1}}. </span>
+        <span>{{task.title}}</span> 
+        <button 
+          (click)="deleteTask(task.id)" 
+          style="background-color: red; border-radius: 4px;"
+        >
+          Delete
+        </button>
+      </li>
+    }
+    @empty {
+      <br />
+      <span>No Task Found</span>
+    }
+  </ul>
+</div>
